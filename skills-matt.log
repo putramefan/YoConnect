@@ -1,0 +1,71 @@
+﻿
+Γöé
+ΓùÅ   opencode  Agent detected ΓÇö installing non-interactively
+[?25lΓöé
+Γùç  Source: https://github.com/mattpocock/skills.git
+[?25h[?25lΓöé
+ΓùÆ  Cloning repositoryΓÇª[1G[JΓùÉ  Cloning repositoryΓÇª[1G[JΓùô  Cloning repositoryΓÇª[1G[JΓùæ  Cloning repositoryΓÇª[1G[JΓùÆ  Cloning repositoryΓÇª[1G[JΓùÉ  Cloning repositoryΓÇª[1G[JΓùô  Cloning repositoryΓÇª[1G[JΓùæ  Cloning repositoryΓÇª[1G[JΓùÆ  Cloning repositoryΓÇª.[1G[JΓùÉ  Cloning repositoryΓÇª.[1G[JΓùô  Cloning repositoryΓÇª.[1G[JΓùæ  Cloning repositoryΓÇª.[1G[JΓùÆ  Cloning repositoryΓÇª.[1G[JΓùÉ  Cloning repositoryΓÇª.[1G[JΓùô  Cloning repositoryΓÇª.[1G[JΓùæ  Cloning repositoryΓÇª.[1G[JΓùÆ  Cloning repositoryΓÇª..[1G[JΓùç  Repository cloned
+[?25h[?25lΓöé
+[1G[JΓùç  Found 39 skills
+[?25hΓöé
+ΓùÅ  Installing all 39 skills
+Γöé
+Γùç  Installation Summary
+Γöé    .agents\skills
+Γöé      ask-matt                       Mattpocock Skills
+Γöé        overwrites (49): OpenCode, Amp, Antigravity CLI +46 more
+Γöé
+Γöé      code-review                    Mattpocock Skills
+Γöé        overwrites (49): OpenCode, Amp, Antigravity CLI +46 more
+Γöé
+Γöé      codebase-design                Mattpocock Skills
+Γöé        overwrites (49): OpenCode, Amp, Antigravity CLI +46 more
+Γöé
+Γöé      diagnosing-bugs                Mattpocock Skills
+Γöé        overwrites (49): OpenCode, Amp, Antigravity CLI +46 more
+Γöé
+Γöé      domain-modeling                Mattpocock Skills
+Γöé        overwrites (49): OpenCode, Amp, Antigravity CLI +46 more
+Γöé
+Γöé      grill-with-docs                Mattpocock Skills
+Γöé        overwrites (49): OpenCode, Amp, Antigravity CLI +46 more
+Γöé
+Γöé      implement                      Mattpocock Skills
+Γöé        overwrites (49): OpenCode, Amp, Antigravity CLI +46 more
+Γöé
+Γöé      implement-spec                 Mattpocock Skills
+Γöé        overwrites (49): OpenCode, Amp, Antigravity CLI +46 more
+Γöé      improve-codebase-architecture  Mattpocock Skills
+Γöé      pr                             Mattpocock Skills
+Γöé      prototype                      Mattpocock Skills
+Γöé      research                       Mattpocock Skills
+Γöé      retro                          Mattpocock Skills
+Γöé      setup-matt-pocock-skills       Mattpocock Skills
+Γöé      tdd                            Mattpocock Skills
+Γöé      to-spec                        Mattpocock Skills
+Γöé      to-tickets                     Mattpocock Skills
+Γöé      triage                         Mattpocock Skills
+Γöé      wayfinder                      Mattpocock Skills
+Γöé      wizard                         Mattpocock Skills
+Γöé      grill-me                       Mattpocock Skills
+Γöé      grilling                       Mattpocock Skills
+Γöé      handoff                        Mattpocock Skills
+Γöé      teach                          Mattpocock Skills
+Γöé      to-questionnaire               Mattpocock Skills
+Γöé      wait-what                      Mattpocock Skills
+Γöé      writing-for-agents             Mattpocock Skills
+Γöé      claude-handoff
+Γöé      ea
+Γöé      loop-me
+Γöé      perfect-docs
+Γöé      setup-ts-deep-modules
+Γöé      software-factory
+Γöé      writing-beats
+Γöé      writing-fragments
+Γöé      writing-shape
+Γöé      git-guardrails-claude-code
+Γöé      migrate-to-shoehorn
+Γöé      scaffold-exercises
+Γöé
+Γöé    universal (49): OpenCode, Amp, Antigravity CLI +46 more
+[?25lΓöé
