@@ -1091,15 +1091,14 @@ function render(){
   let o=page==='home'?home():
         page==='plus-sukses'?yoplusSuksesPage():
         page==='market'?market():
-        page==='pilot'?pilotPage():
         page==='plus'?plus():
         page==='verify'?verify():
         page==='orders'?orders():
-        page==='workspace'?(canWorkspace()?workspace():gate(workspace(),'workspace')):
+        page==='workspace'?(isPremium()?workspace():gate(workspace(),'workspace')):
         page==='match'?matchPage():
         page==='classroom'?classRoom():
         page==='teamroom'?teamRoom():
-        page==='hub'?(canHub()?hubPage():gate(hubPage(),'hub')):
+        page==='hub'?(isPremium()?hubPage():gate(hubPage(),'hub')):
         page==='chat'?chatPage():
         page==='portfolio'?(canPortfolio()?portfolioPage():gate(portfolioPage(),'portfolio')):
         page==='profile'?profile():

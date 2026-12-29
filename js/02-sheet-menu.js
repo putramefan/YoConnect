@@ -1,6 +1,6 @@
 /* ---------- Bottom sheet menu (HP) ---------- */
 const menuGroups=[
-  ['Jelajahi',[['study','YoStudy','book'],['competition','YoCompetition','trophy'],['skill','YoSkill','skill'],['consult','YoConsult','chat'],['pilot','Campus Pilot UNRI','shield']]],
+  ['Jelajahi',[['study','YoStudy','book'],['competition','YoCompetition','trophy'],['skill','YoSkill','skill'],['consult','YoConsult','chat']]],
   ['Pengembangan',[['match','YoMatch & Kelas','search'],['hub','Competition Hub','trophy'],['workspace','Ruang saya','calendar'],['portfolio','YoPortfolio','user']]],
   ['Aktivitas',[['orders','Pesanan saya','orders'],['chat','YoChat','chat']]],
   ['Akun & keamanan',[['verify','YoVerify','shield'],['plus','Keanggotaan','star']]]

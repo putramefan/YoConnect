@@ -46,7 +46,6 @@ function selfProfileCard(p){
             <div class="pf-namerow">
               <h3 class="pf-name">${esc(p.name)}</h3>
               ${isPremium()?`<span class="pf-plus">${star}YoPlus</span>`:''}
-              ${pilotIsActive()?`<span class="pf-pilot">${icon('shield')}Pilot UNRI</span>`:''}
             </div>
             <p class="pf-role">${esc(role)} · ${esc(inst)}</p>
           </div>

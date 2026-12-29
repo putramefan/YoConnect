@@ -36,7 +36,7 @@ function authGateHTML(){
         <div class="ag-row"><label><input type="checkbox" id="agRem"> Ingat saya</label><button type="button" class="ag-lnk" onclick="agNote('Reset kata sandi belum tersedia di prototipe ini.')">Lupa kata sandi?</button></div>
         <button class="ag-btn" id="agLoginBtn" type="submit">Masuk</button>
         <div class="ag-or">atau</div>
-        <button type="button" class="ag-btn o" onclick="agNote('Masuk dengan Google belum diaktifkan.')"><i class="ag-gico" aria-hidden="true">G</i>Lanjutkan dengan Google</button>
+        <button type="button" class="ag-btn o" onclick="agGoogle()"><i class="ag-gico" aria-hidden="true">G</i>Lanjutkan dengan Google</button>
       </form>
 
       <form id="agFR" class="hide" novalidate onsubmit="agSubmit(event,true)">
@@ -53,7 +53,7 @@ function authGateHTML(){
         <div id="agConsentWrap" class="ag-f"><label class="ag-chk"><input type="checkbox" id="agConsent"> <span>Saya menyetujui Syarat Layanan dan Kebijakan Privasi</span></label><div class="ag-err"></div></div>
         <button class="ag-btn" id="agRegBtn" type="submit">Buat akun</button>
         <div class="ag-or">atau</div>
-        <button type="button" class="ag-btn o" onclick="agNote('Daftar dengan Google belum diaktifkan.')"><i class="ag-gico" aria-hidden="true">G</i>Daftar dengan Google</button>
+        <button type="button" class="ag-btn o" onclick="agGoogle()"><i class="ag-gico" aria-hidden="true">G</i>Daftar dengan Google</button>
       </form>
     </div>
     <div class="ag-legal">Aman lewat <b>YoSecure</b> · Penyedia jasa terverifikasi</div>
@@ -116,6 +116,20 @@ function agEye(id,btn){
   const s=i.type==='password';
   i.type=s?'text':'password';
   if(btn) btn.textContent=s?'Sembunyi':'Lihat';
+}
+async function agGoogle(){
+  agClearErr(); agNote('');
+  if(!sbCfg()){ agNote('Masuk dengan Google belum diaktifkan.'); return; }
+  const b=event&&event.target?event.target.closest('button'):null;
+  const old=b?b.textContent:''; if(b){ b.disabled=true; b.textContent='Mengalihkan…'; }
+  try{
+    const sb=await sbReady();
+    const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/'}});
+    if(error) throw error;
+  }catch(err){
+    if(b){ b.disabled=false; b.textContent=old; }
+    agNote(sbWhere(err).msg);
+  }
 }
 async function agSubmit(e,reg){
   e.preventDefault();

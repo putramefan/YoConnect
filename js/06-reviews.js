@@ -94,7 +94,7 @@ function mktCheckout(id){
   if(p.status!=='aktif'){ toast('Barang ini sudah tidak tersedia.'); return; }
   const price=Number(p.price)||0,fee=mktFee(price);
   const today=mkDateISO(new Date()),max=mkDateISO(new Date(Date.now()+7*86400000));
-  const places=['Perpustakaan Pusat','Gerbang utama Kampus Bina Widya',...pilotFaculties.map(f=>'Area '+f[0])];
+  const places=['Perpustakaan Pusat','Gerbang utama Kampus Bina Widya','Area FKIP','Area FMIPA','Area FEB','Area Teknik','Area Pertanian','Area FISIP','Area FH','Area Kedokteran','Area Keperawatan','Area Faperika'];
   const seller=mktSeller(p);
   const thumb=p.img?`<img src="${esc(p.img)}" alt="">`:`<span class="mkco-art">${productArt(p)}</span>`;
   fmOpen({

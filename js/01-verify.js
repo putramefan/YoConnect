@@ -72,8 +72,8 @@ function becomeProvider(){
 }
 function handleTab(p){ if(p==='profile'){ openSheet('me'); return; } if(p==='menu'){ openMenuSheet(); return; } nav(p); }
 function section(title,sub,act=''){return `<div class="sectionhead"><div><h2>${title}</h2><p class="muted">${sub}</p></div>${act}</div>`}
-function navLocked(p){ return ((p==='workspace'&&!canWorkspace())||(p==='hub'&&!canHub())||(p==='portfolio'&&!canPortfolio())); }
-function navitem(p,label,i){return `<button class="nav ${page===p?'active':''}" onclick="nav('${p}')">${icon(i)}${label}${navLocked(p)?`<span class="nav-lock" aria-label="Khusus Pilot atau YoPlus">${icon('lock')}</span>`:''}</button>`}
+function navLocked(p){ return ((p==='workspace'&&!isPremium())||(p==='hub'&&!isPremium())||(p==='portfolio'&&!canPortfolio())); }
+function navitem(p,label,i){return `<button class="nav ${page===p?'active':''}" onclick="nav('${p}')">${icon(i)}${label}${navLocked(p)?`<span class="nav-lock" aria-label="Khusus YoPlus">${icon('lock')}</span>`:''}</button>`}
 
 // Fungsi bantuan diletakkan di atas agar bisa dipanggil fungsi lain
 function btn(l, a, s='') { return `<button class="btn ${s}" onclick="${a}">${l}</button>`; }
@@ -84,8 +84,6 @@ function layout(){
     <div class="navlabel">JELAJAHI</div>
     ${navitem('home','Beranda','home')}
     ${services.map(s=>navitem(s.id,s.name,s.icon)).join('')}
-    ${navitem('pilot','Campus Pilot UNRI','shield')}
-
     <div class="navlabel">PENGEMBANGAN</div>
     ${navitem('match','YoMatch & Kelas','search')}
     ${navitem('hub','Competition Hub','trophy')}

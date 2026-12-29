@@ -237,6 +237,25 @@ const demoAgenda=[
   {t:'Kelas kolektif Excel',who:'Ardi K.',when:'Rabu · 13.00',note:'Pivot table',tag:'YoMatch'},
   {t:'Deadline abstrak LKTI',who:'Lomba Nasional',when:'12 hari lagi',note:'Maks 300 kata',tag:'Deadline'}
 ];
+function canSellGoods(){ return isPremium(); }
+function canPortfolio(){ return isPremium(); }
+function gatePanel(kind){
+  const isPort=kind==='portfolio';
+  const title=isPort?'YoPortfolio khusus YoPlus':(kind==='hub'?'Competition Hub khusus YoPlus':'Ruang saya khusus YoPlus');
+  const desc=isPort
+    ?'Portofolio bergambar dan YoInsight. Aktifkan YoPlus untuk membuka dan mengelola karya.'
+    :(kind==='hub'
+      ?'Ikuti lomba, temukan rekan tim, dan pantau deadline. Aktifkan YoPlus untuk membuka Competition Hub.'
+      :'Jadwal, target belajar, dan rekomendasi. Aktifkan YoPlus untuk membuka Ruang saya (YoWorkspace).');
+  return `<div class="gt-panel">
+    <span class="gt-ico">${icon('lock')}</span>
+    <h3>${title}</h3>
+    <p>${desc}</p>
+    <div class="gt-actions"><button class="gt-btn" type="button" onclick="upgrade()">Aktifkan YoPlus</button><button class="gt-btn ghost" type="button" onclick="nav('plus')">Lihat YoPlus</button></div>
+  </div>`;
+}
+function gate(html,kind){ return `<div class="gt-wrap"><div class="gt-lock" aria-hidden="true" inert>${html}</div><div class="gt-veil">${gatePanel(kind)}</div></div>`; }
+
 const WS_MONTH=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const WS_DAY=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 const WS_TAG_CAT={YoStudy:'belajar',Kompetisi:'lomba',YoMatch:'belajar',Deadline:'deadline'};
@@ -425,7 +444,7 @@ function workspace(){
         </div>
         <button class="ws-primary" type="button" onclick="toast('Pengaturan target dibuka — simulasi.')">Atur target</button>
       </div>
-      ${!canWorkspace()?`<div class="notice">YoWorkspace khusus Pilot UNRI dan YoPlus. ${btn('Lihat YoPlus',"nav('plus')",'ghost')}</div>`:''}
+      ${!isPremium()?`<div class="notice">YoWorkspace khusus pelanggan YoPlus. ${btn('Lihat YoPlus',"nav('plus')",'ghost')}</div>`:''}
       <div class="ws-calwrap">${wsCalendarHTML()}${wsPanelHTML()}</div>
       <section class="ws-section">
         <div class="ws-sechead"><h2>Agenda terdekat</h2><p>Sesi, kelas, dan tenggat yang perlu disiapkan.</p></div>
@@ -468,215 +487,6 @@ function workspace(){
           <button class="ws-primary ws-sm" type="button" onclick="${r.act}">${r.cta}</button>
         </div>`).join('')}</div>
       </section>
-    </div>
-  `;
-}
-
-const PILOT_KEY='yoPilotV1';
-const PILOT_DAYS=30;
-const PILOT_MONTHS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-function pilotInfo(now=Date.now()){
-  let v=null;
-  try{ v=JSON.parse(localStorage.getItem(PILOT_KEY)); }catch(e){ v=null; }
-  v=v&&typeof v==='object'?v:{};
-  const at=Number(v.at)||0;
-  const endsAt=Number(v.endsAt)||(at?at+PILOT_DAYS*864e5:0);
-  const active=!!v.joined&&endsAt>0&&now<endsAt;
-  // Data lama tidak punya everJoined. Rekaman "keluar" lama jangan dianggap sudah memakai akses.
-  const everJoined=v.everJoined===true||(!('everJoined' in v)&&!!v.joined);
-  const used=everJoined;
-  return {active,used,at,endsAt,expired:used&&!active};
-}
-function pilotIsActive(){ return pilotInfo().active; }
-function canWorkspace(){ return isPremium()||pilotIsActive(); }
-function canHub(){ return isPremium()||pilotIsActive(); }
-function canSellGoods(){ return isPremium(); }
-function canPortfolio(){ return isPremium(); }
-function pilotFmt(ts){ const d=new Date(ts); return `${d.getDate()} ${PILOT_MONTHS[d.getMonth()]} ${d.getFullYear()}`; }
-function pilotDaysLeft(now=Date.now()){ const i=pilotInfo(now); return i.active?Math.max(1,Math.ceil((i.endsAt-now)/864e5)):0; }
-function pilotRangeLabel(now=Date.now()){
-  const i=pilotInfo(now);
-  if(i.at&&i.endsAt) return `${pilotFmt(i.at)} – ${pilotFmt(i.endsAt)}`;
-  const end=now+PILOT_DAYS*864e5;
-  return `${PILOT_MONTHS[new Date(now).getMonth()]} ${new Date(now).getFullYear()} – ${PILOT_MONTHS[new Date(end).getMonth()]} ${new Date(end).getFullYear()}`;
-}
-function setPilot(on){
-  const now=Date.now();
-  try{
-    if(on){
-      if(pilotInfo(now).used){ toast('Akses pilot sudah digunakan. Satu KTM untuk satu akses.'); return; }
-      localStorage.setItem(PILOT_KEY,JSON.stringify({joined:true,everJoined:true,at:now,endsAt:now+PILOT_DAYS*864e5}));
-    }else{
-      const v=JSON.parse(localStorage.getItem(PILOT_KEY))||{};
-      localStorage.setItem(PILOT_KEY,JSON.stringify({...v,everJoined:v.everJoined===true||!!v.joined,joined:false}));
-    }
-    render();
-    toast(on?'Pilot UNRI aktif 1 bulan — simulasi.':'Kamu keluar. Akses pilot tidak dapat dipakai lagi.');
-  }catch(e){ toast('Status pilot tidak tersimpan.'); }
-}
-function gatePanel(kind){
-  const info=pilotInfo();
-  const isPort=kind==='portfolio';
-  const title=isPort?'YoPortfolio khusus YoPlus':(kind==='hub'?'Competition Hub khusus Pilot dan YoPlus':'Ruang saya khusus Pilot dan YoPlus');
-  const desc=isPort
-    ?'Portofolio bergambar dan YoInsight. Aktifkan YoPlus untuk membuka dan mengelola karya.'
-    :(kind==='hub'
-      ?'Ikuti lomba, temukan rekan tim, dan pantau deadline. Butuh akses Pilot UNRI atau langganan YoPlus.'
-      :'Jadwal, target belajar, dan rekomendasi. Butuh akses Pilot UNRI atau langganan YoPlus.');
-  const primary=isPort
-    ? `<button class="gt-btn" type="button" onclick="upgrade()">Aktifkan YoPlus</button>`
-    : (info.used
-      ? `<button class="gt-btn" type="button" onclick="upgrade()">Aktifkan YoPlus</button>`
-      : `<button class="gt-btn" type="button" onclick="setPilot(true)">Gabung Pilot UNRI — gratis 1 bulan</button>`);
-  const note=isPort
-    ? (info.active?'Pilot UNRI tidak mencakup YoPortfolio.':'Akses YoPortfolio mengikuti langganan YoPlus.')
-    : (info.used
-      ? 'Akses pilot sudah digunakan. Satu KTM untuk satu akses.'
-      : 'Gratis untuk mahasiswa UNRI. Setelah 1 bulan kembali ke YoFree.');
-  return `<div class="gt-panel">
-    <span class="gt-ico">${icon('lock')}</span>
-    <h3>${title}</h3>
-    <p>${desc}</p>
-    <div class="gt-actions">${primary}<button class="gt-btn ghost" type="button" onclick="nav('plus')">Lihat YoPlus</button></div>
-    <p class="gt-note">${note}</p>
-  </div>`;
-}
-function gate(html,kind){ return `<div class="gt-wrap"><div class="gt-lock" aria-hidden="true" inert>${html}</div><div class="gt-veil">${gatePanel(kind)}</div></div>`; }
-
-const pilotFaculties=[
-  ['FKIP','Fakultas Keguruan dan Ilmu Pendidikan',215,'fkip.jpg'],
-  ['FMIPA','Fakultas Matematika dan Ilmu Pengetahuan Alam',160,'fmipa.jpg'],
-  ['FEB','Fakultas Ekonomi dan Bisnis',35,'feb.jpg'],
-  ['Teknik','Fakultas Teknik',250,'teknik.jpg'],
-  ['Pertanian','Fakultas Pertanian',120,'faperta.jpg'],
-  ['FISIP','Fakultas Ilmu Sosial dan Ilmu Politik',285,'fisip.jpg'],
-  ['FH','Fakultas Hukum',20,'hukum.jpg'],
-  ['Kedokteran','Fakultas Kedokteran',345,'kedokteran.jpg'],
-  ['Keperawatan','Fakultas Keperawatan',190,'keperawatan.jpg'],
-  ['Faperika','Fakultas Perikanan dan Kelautan',195,'faperika.jpg']
-];
-const pilotFacImg=f=>'/assets/campus/'+f[3];
-let pilotFacIdx=0;
-
-function pilotFilter(v){
-  const t=String(v||'').trim().toLowerCase();
-  let n=0;
-  document.querySelectorAll('#plFaculty .pl-fc').forEach(el=>{
-    const ok=!t||el.dataset.k.includes(t);
-    el.hidden=!ok;
-    if(ok) n++;
-  });
-  const cnt=document.querySelector('.pl-sh .pl-count');
-  if(cnt) cnt.textContent=n;
-  const emp=document.getElementById('plEmpty');
-  if(emp) emp.hidden=n>0;
-}
-function pilotTab(key){
-  document.querySelectorAll('.pl-tab').forEach(b=>b.classList.toggle('on',b.dataset.p===key));
-  document.querySelectorAll('.pl-pane').forEach(p=>p.classList.toggle('on',p.id==='pn-'+key));
-}
-function pilotFacOpen(i){
-  pilotFacIdx=i;
-  const d=document.getElementById('plDlg');
-  if(!d) return;
-  const f=pilotFaculties[i];
-  document.getElementById('plDTitle').textContent=f[0];
-  document.getElementById('plDDesc').textContent=f[1];
-  pilotFacSlide();
-  if(!d.open) d.showModal();
-}
-function pilotFacSlide(){
-  const f=pilotFaculties[pilotFacIdx];
-  const ph=document.getElementById('plDPhoto');
-  if(ph){ ph.style.setProperty('--h',f[2]); ph.innerHTML=`<img src="${pilotFacImg(f)}" alt="Foto ${esc(f[1])}" onerror="this.remove()">`; }
-}
-
-function pilotPage(){
-  const stats=[['10','fakultas terintegrasi'],['5','layanan aktif'],['2.400','mahasiswa terdaftar'],['1','bulan masa pilot']];
-  const steps=[
-    ['Daftar pilot','Isi data kampus dan program studi, cukup 2 menit.'],
-    ['Verifikasi kampus','Cek KTM atau email institusi lewat YoVerify.'],
-    ['Akses layanan','YoWorkspace dan Competition Hub aktif otomatis selama pilot.'],
-    ['Laporan bulanan','Ringkasan aktivitas dikirim ke admin kampus tiap bulan.']
-  ];
-  const perks=[
-    'Bimbingan akademik tanpa biaya platform',
-    'Badge Pilot UNRI di profil',
-    'Prioritas seat workshop keterampilan',
-    'Ikut laporan dampak ke admin kampus'
-  ];
-  const faq=[
-    ['Apakah ikut pilot ini berbayar?','Tidak. Selama 1 bulan pilot, YoWorkspace dan Competition Hub gratis. Jual barang di YoMarket tetap khusus YoPlus.'],
-    ['Apakah data saya dibagikan ke kampus?','Hanya ringkasan aktivitas seperti jumlah sesi dan partisipasi lomba. Data pribadi tetap di akunmu.'],
-    ['Bagaimana cara keluar dari pilot?','Klik Keluar dari pilot. Akses pilot tidak bisa dipakai lagi karena satu KTM untuk satu akses.']
-  ];
-  const pinfo=pilotInfo();
-  const days=pilotDaysLeft();
-  const status=pinfo.active?'Aktif':(pinfo.used?'Berakhir':'Belum terdaftar');
-  return `
-    <div class="pilot">
-      <section class="pl-hero">
-        <span class="pl-kicker">Campus Pilot · Program percontohan kampus</span>
-        <h2>Universitas Riau</h2>
-        <p>Inisiatif digital Universitas Riau untuk kolaborasi akademik, riset, dan layanan kemahasiswaan dalam satu akun.</p>
-        <div class="pl-glassrow"><span class="pl-glass">Pekanbaru, Riau</span><span class="pl-glass">Gelombang 1</span><span class="pl-glass">${status}</span></div>
-      </section>
-
-      <div class="pl-pills">${stats.map(([n,l])=>`<span class="pl-pill"><b>${n}</b>${l}</span>`).join('')}</div>
-
-      <section>
-        <div class="pl-sh">
-          <h3>Fakultas <span class="pl-count">${pilotFaculties.length}</span></h3>
-          <input class="pl-find" id="plQ" placeholder="Cari fakultas…" aria-label="Cari fakultas" oninput="pilotFilter(this.value)">
-        </div>
-        <div class="pl-faculty" id="plFaculty">${pilotFaculties.map((f,i)=>`
-          <button class="pl-fc" type="button" data-k="${esc((f[0]+' '+f[1]).toLowerCase())}" onclick="pilotFacOpen(${i})">
-            <span class="pl-thumbwrap"><span class="pl-thumb" style="--h:${f[2]};--pos:${esc(f[4]||'center')}"><img src="${pilotFacImg(f)}" alt="Foto ${esc(f[1])}" loading="lazy" width="800" height="500" onerror="this.remove()">${esc(f[0])}</span></span>
-            <span class="pl-fbody"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></span>
-          </button>`).join('')}
-          <p class="pl-empty" id="plEmpty" hidden>Fakultas tidak ditemukan.</p>
-        </div>
-      </section>
-
-      <section class="pl-two">
-        <div class="pl-card">
-          <div class="pl-tabs">
-            <button class="pl-tab on" type="button" data-p="a" onclick="pilotTab('a')">Cara kerja</button>
-            <button class="pl-tab" type="button" data-p="b" onclick="pilotTab('b')">Manfaat</button>
-            <button class="pl-tab" type="button" data-p="c" onclick="pilotTab('c')">Pertanyaan umum</button>
-          </div>
-          <div class="pl-pane on" id="pn-a">${steps.map(([t,d],i)=>`<div class="pl-step"><i>${i+1}</i><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>
-          <div class="pl-pane" id="pn-b">${perks.map(p=>`<div class="pl-check">${icon('check')}<span>${p}</span></div>`).join('')}</div>
-          <div class="pl-pane" id="pn-c">${faq.map(([q,a])=>`<details class="pl-faq2"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
-        </div>
-        <div class="pl-card pl-status">
-          <h3>Status pilot <span class="pl-badge${pinfo.active?'':' off'}">${status}</span></h3>
-          <p>${pinfo.active?`Gelombang 1 · aktif sampai ${pilotFmt(pinfo.endsAt)} · sisa ${days} hari.`:(pinfo.used?'Masa pilot sudah digunakan. Satu KTM untuk satu akses.':'Daftar untuk membuka YoWorkspace dan Competition Hub selama 1 bulan.')}</p>
-          <div class="pl-dl">
-            <div><span>Biaya</span><b>Gratis</b></div>
-            <div><span>Periode</span><b>1 bulan</b></div>
-            <div><span>Gelombang</span><b>1 · ${pilotRangeLabel()}</b></div>
-            <div><span>Kuota</span><b>2.400 mahasiswa</b></div>
-          </div>
-          ${pinfo.active
-            ? `<button class="pl-btn" type="button" onclick="setPilot(false)">Keluar dari pilot</button>`
-            : pinfo.used
-              ? `<button class="pl-btn p" type="button" onclick="nav('plus')">Aktifkan YoPlus</button>`
-              : `<button class="pl-btn p" type="button" onclick="setPilot(true)">Daftar pilot</button>`}
-        </div>
-      </section>
-
-      <dialog class="pl-dlg" id="plDlg">
-        <div class="pl-car">
-          <button class="pl-dclose" type="button" onclick="document.getElementById('plDlg').close()" aria-label="Tutup">×</button>
-          <div class="pl-thumb" id="plDPhoto"></div>
-        </div>
-        <div class="pl-dbody">
-          <h2 id="plDTitle"></h2>
-          <p id="plDDesc"></p>
-          <div class="pl-dtags"><span>Status <b>Terintegrasi</b></span><span>Gelombang <b>1</b></span></div>
-        </div>
-      </dialog>
     </div>
   `;
 }

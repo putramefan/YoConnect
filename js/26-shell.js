@@ -176,7 +176,7 @@ async function sendOffer(e,cat){
 }
 
 async function listing(){
-  if(!canSellGoods()){ toast('Jual barang di YoMarket khusus YoPlus. Pilot UNRI hanya bisa membeli.'); return; }
+  if(!canSellGoods()){ toast('Jual barang di YoMarket khusus pelanggan YoPlus.'); return; }
   fmOpen({
     title:'Jual barang', sub:'Tambahkan listing baru ke YoMarket.', menu:'YoMarket',
     body:`<form class="fm-form" novalidate onsubmit="sendListing(event)">

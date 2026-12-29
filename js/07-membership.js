@@ -50,7 +50,6 @@ function cmpTable(){
   ];
   return `<section class="mb-section">
     <div class="mb-secthead"><h2>Bandingkan fasilitas</h2><p>Hak dasar dan keamanan tidak bergantung pada langganan.</p></div>
-    <p class="mb-pilotnote"><b>Pilot UNRI:</b> YoWorkspace dan Competition Hub gratis 1 bulan. Setelah itu kembali ke YoFree.</p>
     <div class="mb-table">
       <div class="mb-tr th"><span>Fasilitas</span><span>YoFree</span><span class="hot mb-tint">YoPlus</span></div>
       ${rows.map(r=>r.length===1

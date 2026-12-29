@@ -15,7 +15,7 @@ function sbReady(){
     sbLoading=new Promise((res,rej)=>{
       const boot=function(){
         try{
-          sbClient=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+          sbClient=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
           res(sbClient);
         }catch(e){ rej({code:'init'}); }
       };
